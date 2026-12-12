@@ -14,7 +14,7 @@ class SyncService extends GetxService {
   // Trigger reaktif agar controller lain tahu saat sinkronisasi selesai
   var lastSyncedAt = ''.obs;
 
-  final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+  final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
   StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
 
   Future<SyncService> init() async {

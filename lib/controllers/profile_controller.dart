@@ -22,8 +22,8 @@
   
 //   var emailNotifications = true.obs;
 
-//   final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/profile";
-//   final String apiUpdateUrl = "https://berlianmandiriperkasa.vercel.app/api/api/profile/update";
+//   final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/profile";
+//   final String apiUpdateUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/profile/update";
 
 //   @override
 //   void onInit() {
@@ -165,8 +165,8 @@
 
 //   var emailNotifications = true.obs;
 
-//   final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/profile";
-//   final String apiUpdateUrl = "https://berlianmandiriperkasa.vercel.app/api/api/profile/update";
+//   final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/profile";
+//   final String apiUpdateUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/profile/update";
 
 //   @override
 //   void onInit() {
@@ -322,7 +322,7 @@ class ProfileController extends GetxController {
 
   var emailNotifications = true.obs;
 
-  final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+  final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
   final SyncService syncService = Get.find<SyncService>();
   final Duration requestTimeout = const Duration(seconds: 8);
 

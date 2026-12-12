@@ -9,7 +9,7 @@
 //   var isProcessing = false.obs;
 //   var pendingDocuments = [].obs;
 
-//   final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/approvals";
+//   final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/approvals";
 
 //   @override
 //   void onInit() {
@@ -116,7 +116,7 @@
 //   var isProcessing = false.obs;
 //   var pendingDocuments = <Approval>[].obs; // <-- Sudah menggunakan tipe Model
 
-//   final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/approvals";
+//   final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/approvals";
 
 //   @override
 //   void onInit() {
@@ -283,7 +283,7 @@ class ApprovalController extends GetxController {
   var isProcessing = false.obs;
   var pendingDocuments = <Approval>[].obs;
 
-  final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+  final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
   final SyncService syncService = Get.find<SyncService>();
   final Duration requestTimeout = const Duration(seconds: 8);
 

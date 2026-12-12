@@ -1535,6 +1535,66 @@ void logout() async {
 class ProductView extends StatelessWidget {
   const ProductView({super.key});
 
+  Widget _buildModuleNavButton({
+    required IconData icon,
+    required String label,
+    required bool isActive,
+    required Color activeColor,
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: isActive
+          ? activeColor
+          : (isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9)),
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: isActive
+                  ? activeColor
+                  : (isDark ? const Color(0xFF334155) : Colors.grey.shade300),
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 15,
+                color: isActive
+                    ? Colors.white
+                    : (isDark ? Colors.grey.shade300 : Colors.grey.shade700),
+              ),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: isActive
+                        ? Colors.white
+                        : (isDark
+                            ? Colors.grey.shade200
+                            : Colors.grey.shade800),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(ProductController());
@@ -1685,6 +1745,52 @@ class ProductView extends StatelessWidget {
               ),
             );
           }),
+
+          // Tambahkan di bagian atas file (sejajar dengan import lainnya):
+// Pastikan Routes.SALES dan Routes.PURCHASES sudah didaftarkan di app_pages.dart.
+
+// Letakkan widget strip modul ini di dalam Column body ProductView,
+// tepat di bawah Obx banner offline dan di atas Search Bar:
+          Container(
+            color: cardColor,
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildModuleNavButton(
+                    icon: Icons.inventory_2_rounded,
+                    label: 'nav_products'.tr,
+                    isActive: true,
+                    activeColor: const Color(0xFF2563EB),
+                    isDark: isDark,
+                    onTap: () {},
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _buildModuleNavButton(
+                    icon: Icons.point_of_sale_rounded,
+                    label: 'nav_sales'.tr,
+                    isActive: false,
+                    activeColor: const Color(0xFF4F46E5),
+                    isDark: isDark,
+                    onTap: () => Get.toNamed(Routes.SALES),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _buildModuleNavButton(
+                    icon: Icons.shopping_cart_rounded,
+                    label: 'nav_purchases'.tr,
+                    isActive: false,
+                    activeColor: const Color(0xFFEA580C),
+                    isDark: isDark,
+                    onTap: () => Get.toNamed(Routes.PURCHASES),
+                  ),
+                ),
+              ],
+            ),
+          ),
 
           // Search Bar
           Container(

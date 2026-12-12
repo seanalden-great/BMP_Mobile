@@ -1,3 +1,4 @@
+import 'package:bmp_mobile/views/sales/sales_management_view.dart';
 import 'package:get/get.dart';
 import '../views/auth/login_view.dart';
 import '../views/auth/register_view.dart'; // <--- Import ini
@@ -7,6 +8,8 @@ abstract class Routes {
   static const LOGIN = '/login';
   static const REGISTER = '/register'; // <--- Tambahkan konstanta ini
   static const MAIN_LAYOUT = '/layout';
+  static const SALES = '/sales';
+  static const PURCHASES = '/purchases';
 }
 
 class AppPages {
@@ -22,6 +25,10 @@ class AppPages {
     GetPage(
       name: Routes.MAIN_LAYOUT,
       page: () => const MainLayout(),
+    ),
+    GetPage(
+      name: Routes.SALES,
+      page: () => const SalesManagementView(),
     ),
   ];
 }

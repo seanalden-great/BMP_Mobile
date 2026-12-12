@@ -13,7 +13,7 @@
 //   var warehouses = [].obs;
 
 //   // Hapus duplikat /api
-//   final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+//   final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
 
 //   @override
 //   void onInit() {
@@ -148,7 +148,7 @@
 //   var products = <InventoryProductOption>[].obs;
 //   var warehouses = <Warehouse>[].obs;
 
-//   final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+//   final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
 
 //   @override
 //   void onInit() {
@@ -338,7 +338,7 @@
 //   var products = <InventoryProductOption>[].obs;
 //   var warehouses = <Warehouse>[].obs;
 
-//   final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+//   final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
 
 //   @override
 //   void onInit() {
@@ -531,7 +531,7 @@ class InventoryController extends GetxController {
   var products = <InventoryProductOption>[].obs;
   var warehouses = <Warehouse>[].obs;
 
-  final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+  final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
   final SyncService syncService = Get.find<SyncService>();
   final Duration requestTimeout = const Duration(seconds: 8);
 

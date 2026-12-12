@@ -7,7 +7,7 @@
 
 // class AuthController extends GetxController {
 //   // Base URL API
-//   final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+//   final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
 
 //   // --- Form Controllers: LOGIN ---
 //   final loginUsernameController = TextEditingController();
@@ -182,7 +182,7 @@ import '../models/auth.dart';
 import '../routes/app_pages.dart';
 
 class AuthController extends GetxController {
-  final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+  final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
 
   // --- Form Controllers: LOGIN ---
   final loginUsernameController = TextEditingController();

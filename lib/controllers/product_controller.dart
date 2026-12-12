@@ -17,7 +17,7 @@
 //   // State untuk halaman Detail Kartu Stok
 //   var productDetail = Rxn();
 
-//   final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+//   final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
 //   Timer? _debounce;
 
 //   @override
@@ -226,7 +226,7 @@
 
 //   var productDetail = Rxn<ProductDetail>();
 
-//   final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+//   final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
 //   Timer? _debounce;
 
 //   @override
@@ -436,7 +436,7 @@ class ProductController extends GetxController {
 
   var productDetail = Rxn<ProductDetail>();
 
-  final String baseUrl = "https://berlianmandiriperkasa.vercel.app/api/api";
+  final String baseUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api";
   final SyncService syncService = Get.find<SyncService>();
   final Duration requestTimeout = const Duration(seconds: 8);
   Timer? _debounce;

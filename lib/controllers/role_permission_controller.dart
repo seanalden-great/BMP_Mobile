@@ -14,7 +14,7 @@
 //   var permissions = <String, dynamic>{}.obs;
 
 //   // Sesuaikan jika base URL Anda memakai /api/api
-//   final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/settings/roles";
+//   final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/settings/roles";
 
 //   @override
 //   void onInit() {
@@ -146,7 +146,7 @@ class RolePermissionController extends GetxController {
   var menus = <String>[].obs;
   var permissions = <String, Map<String, List<String>>>{}.obs;
 
-  final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/settings/roles";
+  final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/settings/roles";
 
   @override
   void onInit() {

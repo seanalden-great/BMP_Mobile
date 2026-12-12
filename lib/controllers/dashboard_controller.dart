@@ -13,7 +13,7 @@
 //   var recentActivities = [].obs;
 
 //   // FUNGSI YANG DIPERBAIKI: Hapus /api ganda
-//   final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/dashboard";
+//   final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/dashboard";
 
 //   @override
 //   void onInit() {
@@ -73,7 +73,7 @@
 //   var topProducts = [].obs;
 //   var recentActivities = [].obs;
 
-//   final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/dashboard";
+//   final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/dashboard";
 
 //   @override
 //   void onInit() {
@@ -147,7 +147,7 @@ class DashboardController extends GetxController {
   var topProducts = [].obs;
   var recentActivities = [].obs;
 
-  final String apiUrl = "https://berlianmandiriperkasa.vercel.app/api/api/dashboard";
+  final String apiUrl = "https://backend-berlianmandiriperkasa.vercel.app/api/api/dashboard";
   final SyncService syncService = Get.find<SyncService>();
   final Duration requestTimeout = const Duration(seconds: 8);
 
