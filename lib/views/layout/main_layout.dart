@@ -19,7 +19,7 @@
 //     // Hapus sesi lokal
 //     final prefs = await SharedPreferences.getInstance();
 //     await prefs.remove('auth_token');
-    
+
 //     // Jangan lupa panggil API Logout ke server (Opsional tapi disarankan)
 //     // ...
 
@@ -225,6 +225,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import '../inventory/inventory_view.dart';
 
 class MainLayoutController extends GetxController {
@@ -234,11 +235,15 @@ class MainLayoutController extends GetxController {
     selectedIndex.value = index;
   }
 
-  void logout() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('auth_token');
-    Get.delete<RolePermissionController>();
-    Get.offAllNamed(Routes.LOGIN);
+  // void logout() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   await prefs.remove('auth_token');
+  //   Get.delete<RolePermissionController>();
+  //   Get.offAllNamed(Routes.LOGIN);
+  // }
+
+  void logout() {
+    IdleSessionService.to.logout(isIdle: false);
   }
 }
 
@@ -251,9 +256,11 @@ class MainLayout extends StatelessWidget {
     final permController = Get.put(RolePermissionController());
 
     return Obx(() {
-      if (permController.isLoading.value && permController.permissions.isEmpty) {
+      if (permController.isLoading.value &&
+          permController.permissions.isEmpty) {
         return const Scaffold(
-          body: Center(child: CircularProgressIndicator(color: Color(0xFF2563EB))),
+          body: Center(
+              child: CircularProgressIndicator(color: Color(0xFF2563EB))),
         );
       }
 
@@ -283,7 +290,8 @@ class MainLayout extends StatelessWidget {
         allowedPages.add(const ProductView());
         allowedDestinations.add(NavigationDestination(
           icon: const Icon(Icons.shopping_bag_outlined),
-          selectedIcon: const Icon(Icons.shopping_bag, color: Color(0xFF2563EB)),
+          selectedIcon:
+              const Icon(Icons.shopping_bag, color: Color(0xFF2563EB)),
           label: 'nav_products'.tr,
         ));
       }
@@ -292,7 +300,8 @@ class MainLayout extends StatelessWidget {
         allowedPages.add(const ApprovalView());
         allowedDestinations.add(NavigationDestination(
           icon: const Badge(child: Icon(Icons.fact_check_outlined)),
-          selectedIcon: const Badge(child: Icon(Icons.fact_check, color: Color(0xFF2563EB))),
+          selectedIcon: const Badge(
+              child: Icon(Icons.fact_check, color: Color(0xFF2563EB))),
           label: 'nav_approvals'.tr,
         ));
       }

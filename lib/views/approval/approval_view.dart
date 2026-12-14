@@ -129,17 +129,17 @@
 //                         ],
 //                       ),
 //                       const SizedBox(height: 16),
-                      
+
 //                       // Isi Kartu (Referensi & Nominal)
 //                       Text(doc['reference_no'], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
 //                       const SizedBox(height: 4),
 //                       Text(doc['person'], style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.grey.shade600)),
-                      
+
 //                       const Padding(
 //                         padding: EdgeInsets.symmetric(vertical: 12),
 //                         child: Divider(height: 1, thickness: 1),
 //                       ),
-                      
+
 //                       Row(
 //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
 //                         children: [
@@ -1083,6 +1083,7 @@
 // }
 
 import 'package:bmp_mobile/routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import 'package:bmp_mobile/services/language_service.dart';
 import 'package:bmp_mobile/services/theme_service.dart';
 import 'package:flutter/material.dart';
@@ -1091,10 +1092,14 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../controllers/approval_controller.dart';
 
-void logout() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.remove('auth_token');
-  Get.offAllNamed(Routes.LOGIN);
+// void logout() async {
+//   final prefs = await SharedPreferences.getInstance();
+//   await prefs.remove('auth_token');
+//   Get.offAllNamed(Routes.LOGIN);
+// }
+
+void logout() {
+  IdleSessionService.to.logout(isIdle: false);
 }
 
 class ApprovalView extends StatelessWidget {
@@ -1147,9 +1152,8 @@ class ApprovalView extends StatelessWidget {
                       : Icons.dark_mode_rounded,
                   color: Colors.white,
                 ),
-                tooltip: themeService.isDarkMode.value
-                    ? 'Light Mode'
-                    : 'Dark Mode',
+                tooltip:
+                    themeService.isDarkMode.value ? 'Light Mode' : 'Dark Mode',
                 onPressed: themeService.toggleTheme,
               )),
           // Tombol Ganti Bahasa (ID / EN)
@@ -1224,8 +1228,8 @@ class ApprovalView extends StatelessWidget {
                   Expanded(
                     child: Text(
                       !online
-                          ? 'offline_mode_queue'.trParams(
-                              {'count': '${sync.pendingCount.value}'})
+                          ? 'offline_mode_queue'
+                              .trParams({'count': '${sync.pendingCount.value}'})
                           : 'pending_sync_msg'.trParams(
                               {'count': '${sync.pendingCount.value}'}),
                       style: TextStyle(

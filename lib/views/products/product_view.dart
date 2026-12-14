@@ -9,7 +9,7 @@
 //     // Hapus sesi lokal
 //     final prefs = await SharedPreferences.getInstance();
 //     await prefs.remove('auth_token');
-    
+
 //     // Jangan lupa panggil API Logout ke server (Opsional tapi disarankan)
 //     // ...
 
@@ -1517,6 +1517,7 @@
 // }
 
 import 'package:bmp_mobile/routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import 'package:bmp_mobile/services/language_service.dart';
 import 'package:bmp_mobile/services/theme_service.dart';
 import 'package:flutter/material.dart';
@@ -1526,10 +1527,14 @@ import '../../controllers/product_controller.dart';
 import '../../models/product.dart';
 import 'product_detail_view.dart';
 
+// void logout() async {
+//   final prefs = await SharedPreferences.getInstance();
+//   await prefs.remove('auth_token');
+//   Get.offAllNamed(Routes.LOGIN);
+// }
+
 void logout() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.remove('auth_token');
-  Get.offAllNamed(Routes.LOGIN);
+  IdleSessionService.to.logout(isIdle: false);
 }
 
 class ProductView extends StatelessWidget {
@@ -1606,8 +1611,7 @@ class ProductView extends StatelessWidget {
     // Palet warna dinamis
     final bgColor = isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC);
     final cardColor = isDark ? const Color(0xFF1E293B) : Colors.white;
-    final borderColor =
-        isDark ? const Color(0xFF334155) : Colors.grey.shade200;
+    final borderColor = isDark ? const Color(0xFF334155) : Colors.grey.shade200;
     final textPrimary =
         isDark ? const Color(0xFFF8FAFC) : const Color(0xFF1E293B);
     final textSecondary =
@@ -1631,9 +1635,8 @@ class ProductView extends StatelessWidget {
                       : Icons.dark_mode_rounded,
                   color: Colors.white,
                 ),
-                tooltip: themeService.isDarkMode.value
-                    ? 'Light Mode'
-                    : 'Dark Mode',
+                tooltip:
+                    themeService.isDarkMode.value ? 'Light Mode' : 'Dark Mode',
                 onPressed: themeService.toggleTheme,
               )),
           // Tombol Ganti Bahasa (ID / EN)
@@ -1708,8 +1711,8 @@ class ProductView extends StatelessWidget {
                   Expanded(
                     child: Text(
                       !online
-                          ? 'offline_mode_queue'.trParams(
-                              {'count': '${sync.pendingCount.value}'})
+                          ? 'offline_mode_queue'
+                              .trParams({'count': '${sync.pendingCount.value}'})
                           : 'pending_sync_msg'.trParams(
                               {'count': '${sync.pendingCount.value}'}),
                       style: TextStyle(
@@ -2138,7 +2141,9 @@ class ProductView extends StatelessWidget {
     final unitCtrl = TextEditingController(text: isEdit ? product.unit : 'Pcs');
     String? selectedCategory = isEdit
         ? product.category
-        : (controller.categories.isNotEmpty ? controller.categories.first : null);
+        : (controller.categories.isNotEmpty
+            ? controller.categories.first
+            : null);
 
     Get.bottomSheet(
       isScrollControlled: true,
@@ -2234,9 +2239,8 @@ class ProductView extends StatelessWidget {
                   'prod_erp_info'.tr,
                   style: TextStyle(
                       fontSize: 11,
-                      color: isDark
-                          ? Colors.blue.shade200
-                          : Colors.blue.shade800),
+                      color:
+                          isDark ? Colors.blue.shade200 : Colors.blue.shade800),
                 ),
               ),
               const SizedBox(height: 20),

@@ -137,7 +137,7 @@
 //               _buildTextField('Nomor Telepon', controller.phoneController, isNumber: true),
 //               const SizedBox(height: 12),
 //               _buildTextField('Alamat Email', controller.emailController, isEmail: true),
-              
+
 //               const SizedBox(height: 24),
 //               const Text('Keamanan & Kredensial', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
 //               const SizedBox(height: 12),
@@ -150,7 +150,7 @@
 //               const SizedBox(height: 24),
 //               const Text('Preferensi Sistem', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
 //               const SizedBox(height: 12),
-              
+
 //               // Toggle Email
 //               Container(
 //                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -191,8 +191,8 @@
 //                     foregroundColor: Colors.white,
 //                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
 //                   ),
-//                   icon: controller.isSaving.value 
-//                       ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)) 
+//                   icon: controller.isSaving.value
+//                       ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
 //                       : const Icon(Icons.save),
 //                   label: const Text('Simpan Perubahan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
 //                 ),
@@ -201,7 +201,7 @@
 //               const SizedBox(height: 32),
 //               const Text('Aktivitas Login Terakhir', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
 //               const SizedBox(height: 12),
-              
+
 //               // Tabel Log / Riwayat Aktivitas Login
 //               Container(
 //                 decoration: BoxDecoration(
@@ -209,7 +209,7 @@
 //                   borderRadius: BorderRadius.circular(12),
 //                   border: Border.all(color: const Color(0xFFE2E8F0)),
 //                 ),
-//                 child: controller.loginLogs.isEmpty 
+//                 child: controller.loginLogs.isEmpty
 //                     ? const Padding(padding: EdgeInsets.all(16.0), child: Center(child: Text('Belum ada data login terekam.', style: TextStyle(color: Colors.grey))))
 //                     : Column(
 //                         children: controller.loginLogs.map((log) {
@@ -1267,6 +1267,7 @@
 // }
 
 import 'package:bmp_mobile/routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import 'package:bmp_mobile/services/language_service.dart';
 import 'package:bmp_mobile/services/theme_service.dart';
 import 'package:flutter/material.dart';
@@ -1276,10 +1277,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../controllers/profile_controller.dart';
 import '../settings/role_matrix_view.dart';
 
+// void logout() async {
+//   final prefs = await SharedPreferences.getInstance();
+//   await prefs.remove('auth_token');
+//   Get.offAllNamed(Routes.LOGIN);
+// }
+
 void logout() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.remove('auth_token');
-  Get.offAllNamed(Routes.LOGIN);
+  IdleSessionService.to.logout(isIdle: false);
 }
 
 class ProfileView extends StatelessWidget {
@@ -1320,9 +1325,8 @@ class ProfileView extends StatelessWidget {
                       : Icons.dark_mode_rounded,
                   color: Colors.white,
                 ),
-                tooltip: themeService.isDarkMode.value
-                    ? 'Light Mode'
-                    : 'Dark Mode',
+                tooltip:
+                    themeService.isDarkMode.value ? 'Light Mode' : 'Dark Mode',
                 onPressed: themeService.toggleTheme,
               )),
           // Tombol Ganti Bahasa (ID / EN)
@@ -1397,8 +1401,8 @@ class ProfileView extends StatelessWidget {
                   Expanded(
                     child: Text(
                       !online
-                          ? 'offline_mode_queue'.trParams(
-                              {'count': '${sync.pendingCount.value}'})
+                          ? 'offline_mode_queue'
+                              .trParams({'count': '${sync.pendingCount.value}'})
                           : 'pending_sync_msg'.trParams(
                               {'count': '${sync.pendingCount.value}'}),
                       style: TextStyle(

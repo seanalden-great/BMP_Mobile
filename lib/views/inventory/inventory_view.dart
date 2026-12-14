@@ -8,7 +8,7 @@
 //     // Hapus sesi lokal
 //     final prefs = await SharedPreferences.getInstance();
 //     await prefs.remove('auth_token');
-    
+
 //     // Jangan lupa panggil API Logout ke server (Opsional tapi disarankan)
 //     // ...
 
@@ -157,7 +157,7 @@
 //           ),
 //         );
 //       }),
-      
+
 //       // Mengubah FAB untuk memunculkan Pilihan Aksi
 //       floatingActionButton: FloatingActionButton(
 //         onPressed: () => _showActionPicker(context, controller),
@@ -3146,6 +3146,7 @@
 
 // lib/views/inventory/inventory_view.dart
 import 'package:bmp_mobile/routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import 'package:bmp_mobile/services/language_service.dart';
 import 'package:bmp_mobile/services/theme_service.dart';
 import 'package:file_picker/file_picker.dart';
@@ -3190,10 +3191,14 @@ class _InventoryViewState extends State<InventoryView>
     super.dispose();
   }
 
+  // Future<void> _logout() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   await prefs.remove('auth_token');
+  //   Get.offAllNamed(Routes.LOGIN);
+  // }
+
   Future<void> _logout() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('auth_token');
-    Get.offAllNamed(Routes.LOGIN);
+    IdleSessionService.to.logout(isIdle: false);
   }
 
   String _todayIso() => DateTime.now().toIso8601String().split('T').first;
@@ -3217,8 +3222,7 @@ class _InventoryViewState extends State<InventoryView>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC);
     final cardColor = isDark ? const Color(0xFF1E293B) : Colors.white;
-    final borderColor =
-        isDark ? const Color(0xFF334155) : Colors.grey.shade200;
+    final borderColor = isDark ? const Color(0xFF334155) : Colors.grey.shade200;
     final textPrimary =
         isDark ? const Color(0xFFF8FAFC) : const Color(0xFF1E293B);
     final textSecondary =
@@ -3248,9 +3252,8 @@ class _InventoryViewState extends State<InventoryView>
                       : Icons.dark_mode_rounded,
                   color: Colors.white,
                 ),
-                tooltip: themeService.isDarkMode.value
-                    ? 'Light Mode'
-                    : 'Dark Mode',
+                tooltip:
+                    themeService.isDarkMode.value ? 'Light Mode' : 'Dark Mode',
                 onPressed: themeService.toggleTheme,
               )),
           Obx(() => TextButton(
@@ -3338,8 +3341,8 @@ class _InventoryViewState extends State<InventoryView>
                   Expanded(
                     child: Text(
                       !online
-                          ? 'offline_mode_queue'.trParams(
-                              {'count': '${sync.pendingCount.value}'})
+                          ? 'offline_mode_queue'
+                              .trParams({'count': '${sync.pendingCount.value}'})
                           : 'pending_sync_msg'.trParams(
                               {'count': '${sync.pendingCount.value}'}),
                       style: TextStyle(
@@ -3516,9 +3519,8 @@ class _InventoryViewState extends State<InventoryView>
               SizedBox(height: MediaQuery.of(context).size.height * 0.22),
               Icon(Icons.archive_outlined,
                   size: 64,
-                  color: isDark
-                      ? const Color(0xFF475569)
-                      : Colors.grey.shade400),
+                  color:
+                      isDark ? const Color(0xFF475569) : Colors.grey.shade400),
               const SizedBox(height: 14),
               Center(
                 child: Text(
@@ -3570,9 +3572,8 @@ class _InventoryViewState extends State<InventoryView>
     final String badgeText;
 
     if (adj.isTransfer) {
-      badgeBg = isDark
-          ? Colors.blue.shade900.withOpacity(0.4)
-          : Colors.blue.shade50;
+      badgeBg =
+          isDark ? Colors.blue.shade900.withOpacity(0.4) : Colors.blue.shade50;
       badgeFg = isDark ? Colors.blue.shade300 : Colors.blue.shade700;
       badgeIcon = Icons.repeat_rounded;
       badgeText = 'inv_badge_transfer'.tr;
@@ -3584,9 +3585,8 @@ class _InventoryViewState extends State<InventoryView>
       badgeIcon = Icons.arrow_downward_rounded;
       badgeText = 'inv_badge_add'.tr;
     } else {
-      badgeBg = isDark
-          ? Colors.red.shade900.withOpacity(0.4)
-          : Colors.red.shade50;
+      badgeBg =
+          isDark ? Colors.red.shade900.withOpacity(0.4) : Colors.red.shade50;
       badgeFg = isDark ? Colors.red.shade300 : Colors.red.shade700;
       badgeIcon = Icons.arrow_upward_rounded;
       badgeText = 'inv_badge_sub'.tr;
@@ -3599,9 +3599,7 @@ class _InventoryViewState extends State<InventoryView>
         side: BorderSide(
           color: adj.isPendingSync
               ? Colors.amber.shade400
-              : (adj.isWaitingApproval
-                  ? Colors.orange.shade400
-                  : borderColor),
+              : (adj.isWaitingApproval ? Colors.orange.shade400 : borderColor),
         ),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -3884,8 +3882,8 @@ class _InventoryViewState extends State<InventoryView>
                         child: Center(child: CircularProgressIndicator()),
                       );
                     },
-                    errorBuilder: (_, __, ___) => Text(url,
-                        style: const TextStyle(fontSize: 12)),
+                    errorBuilder: (_, __, ___) =>
+                        Text(url, style: const TextStyle(fontSize: 12)),
                   ),
                 )
               : Column(
@@ -4036,8 +4034,8 @@ class _InventoryViewState extends State<InventoryView>
       ),
       title: Text(title,
           style: TextStyle(fontWeight: FontWeight.bold, color: textPrimary)),
-      subtitle: Text(subtitle,
-          style: TextStyle(fontSize: 12, color: textSecondary)),
+      subtitle:
+          Text(subtitle, style: TextStyle(fontSize: 12, color: textSecondary)),
       onTap: onTap,
     );
   }
@@ -4137,8 +4135,8 @@ class _InventoryViewState extends State<InventoryView>
                     items: controller.suppliers
                         .map((s) => DropdownMenuItem<String>(
                               value: s.id.toString(),
-                              child: Text(s.name,
-                                  overflow: TextOverflow.ellipsis),
+                              child:
+                                  Text(s.name, overflow: TextOverflow.ellipsis),
                             ))
                         .toList(),
                     onChanged: (v) =>
@@ -4795,8 +4793,7 @@ class _InventoryViewState extends State<InventoryView>
 
           final hasPhysicalInput = physicalCtrl.text.trim().isNotEmpty;
           final physicalQty = int.tryParse(physicalCtrl.text.trim()) ?? 0;
-          final diff =
-              hasPhysicalInput ? (physicalQty - stockInfo.stock) : 0;
+          final diff = hasPhysicalInput ? (physicalQty - stockInfo.stock) : 0;
 
           return Padding(
             padding: EdgeInsets.only(
@@ -5273,7 +5270,8 @@ class _InventoryViewState extends State<InventoryView>
                       ),
                     ],
                   ),
-                  if (fromWarehouseId != null && selectedProductSku != null) ...[
+                  if (fromWarehouseId != null &&
+                      selectedProductSku != null) ...[
                     const SizedBox(height: 8),
                     Row(
                       children: [

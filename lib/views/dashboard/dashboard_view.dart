@@ -1564,6 +1564,7 @@
 // }
 
 import 'package:bmp_mobile/routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import 'package:bmp_mobile/services/language_service.dart';
 import 'package:bmp_mobile/services/theme_service.dart';
 import 'package:flutter/material.dart';
@@ -1572,10 +1573,14 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../controllers/dashboard_controller.dart';
 
-void logout() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.remove('auth_token');
-  Get.offAllNamed(Routes.LOGIN);
+// void logout() async {
+//   final prefs = await SharedPreferences.getInstance();
+//   await prefs.remove('auth_token');
+//   Get.offAllNamed(Routes.LOGIN);
+// }
+
+void logout() {
+  IdleSessionService.to.logout(isIdle: false);
 }
 
 class DashboardView extends StatelessWidget {
@@ -1622,9 +1627,8 @@ class DashboardView extends StatelessWidget {
                       : Icons.dark_mode_rounded,
                   color: Colors.white,
                 ),
-                tooltip: themeService.isDarkMode.value
-                    ? 'Light Mode'
-                    : 'Dark Mode',
+                tooltip:
+                    themeService.isDarkMode.value ? 'Light Mode' : 'Dark Mode',
                 onPressed: themeService.toggleTheme,
               )),
           // Tombol Ganti Bahasa (ID / EN)
@@ -1699,8 +1703,8 @@ class DashboardView extends StatelessWidget {
                   Expanded(
                     child: Text(
                       !online
-                          ? 'offline_mode_queue'.trParams(
-                              {'count': '${sync.pendingCount.value}'})
+                          ? 'offline_mode_queue'
+                              .trParams({'count': '${sync.pendingCount.value}'})
                           : 'pending_sync_msg'.trParams(
                               {'count': '${sync.pendingCount.value}'}),
                       style: TextStyle(
@@ -1944,11 +1948,8 @@ class DashboardView extends StatelessWidget {
 
                     _buildSectionTitle(
                         'top_customers'.tr, Icons.star, Colors.amber, isDark),
-                    ...controller.topCustomers.map((c) => _buildListTile(
-                        c.name,
-                        _formatRp(c.totalSpent),
-                        'total_spending'.tr,
-                        isDark)),
+                    ...controller.topCustomers.map((c) => _buildListTile(c.name,
+                        _formatRp(c.totalSpent), 'total_spending'.tr, isDark)),
 
                     const SizedBox(height: 12),
                     _buildSectionTitle('low_stock'.tr,

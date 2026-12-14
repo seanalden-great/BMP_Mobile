@@ -1181,6 +1181,7 @@
 // }
 
 import 'package:bmp_mobile/routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import 'package:bmp_mobile/services/language_service.dart';
 import 'package:bmp_mobile/services/theme_service.dart';
 import 'package:flutter/material.dart';
@@ -1188,10 +1189,14 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../controllers/product_controller.dart';
 
-void logout() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.remove('auth_token');
-  Get.offAllNamed(Routes.LOGIN);
+// void logout() async {
+//   final prefs = await SharedPreferences.getInstance();
+//   await prefs.remove('auth_token');
+//   Get.offAllNamed(Routes.LOGIN);
+// }
+
+void logout() {
+  IdleSessionService.to.logout(isIdle: false);
 }
 
 class ProductDetailView extends StatefulWidget {
@@ -1220,8 +1225,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
     // Palet warna dinamis
     final bgColor = isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC);
     final cardColor = isDark ? const Color(0xFF1E293B) : Colors.white;
-    final borderColor =
-        isDark ? const Color(0xFF334155) : Colors.grey.shade200;
+    final borderColor = isDark ? const Color(0xFF334155) : Colors.grey.shade200;
     final textPrimary =
         isDark ? const Color(0xFFF8FAFC) : const Color(0xFF1E293B);
     final textSecondary =
@@ -1363,8 +1367,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                             'sku': product.sku,
                             'category': product.category,
                           }),
-                          style:
-                              TextStyle(fontSize: 13, color: textSecondary)),
+                          style: TextStyle(fontSize: 13, color: textSecondary)),
                       const SizedBox(height: 16),
 
                       // 4 Kartu Metrik
@@ -1606,9 +1609,8 @@ class _ProductDetailViewState extends State<ProductDetailView> {
           Text(title,
               style: TextStyle(
                   fontSize: 11,
-                  color: isDark
-                      ? const Color(0xFF94A3B8)
-                      : Colors.grey.shade500,
+                  color:
+                      isDark ? const Color(0xFF94A3B8) : Colors.grey.shade500,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           FittedBox(

@@ -122,7 +122,7 @@
 //                           //     },
 //                           //   );
 //                           // }),
-                          
+
 //                           ...controller.menus.map((menu) {
 //                             return Obx(() {
 //                               final isChecked =
@@ -384,6 +384,7 @@
 // }
 
 import 'package:bmp_mobile/routes/app_pages.dart';
+import 'package:bmp_mobile/services/idle_session_service.dart';
 import 'package:bmp_mobile/services/language_service.dart';
 import 'package:bmp_mobile/services/theme_service.dart';
 import 'package:flutter/material.dart';
@@ -391,10 +392,14 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../controllers/role_permission_controller.dart';
 
+// void logout() async {
+//   final prefs = await SharedPreferences.getInstance();
+//   await prefs.remove('auth_token');
+//   Get.offAllNamed(Routes.LOGIN);
+// }
+
 void logout() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.remove('auth_token');
-  Get.offAllNamed(Routes.LOGIN);
+  IdleSessionService.to.logout(isIdle: false);
 }
 
 class RoleMatrixView extends StatelessWidget {
@@ -450,9 +455,8 @@ class RoleMatrixView extends StatelessWidget {
                       : Icons.dark_mode_rounded,
                   color: Colors.white,
                 ),
-                tooltip: themeService.isDarkMode.value
-                    ? 'Light Mode'
-                    : 'Dark Mode',
+                tooltip:
+                    themeService.isDarkMode.value ? 'Light Mode' : 'Dark Mode',
                 onPressed: themeService.toggleTheme,
               )),
           // Tombol Ganti Bahasa (ID / EN)
