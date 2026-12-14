@@ -429,7 +429,7 @@ typedef StringMap = Map<String, String>;
 
 class SaleController extends GetxController {
   // Ganti sesuai base URL API di proyek bmp_mobile Anda
-  static const String apiBaseUrl = 'https://YOUR_API_DOMAIN/api/mobile';
+  static const String apiBaseUrl = 'https://backend-berlianmandiriperkasa.vercel.app/api/api/mobile';
 
   final GetConnect _client = GetConnect(timeout: const Duration(seconds: 25));
 

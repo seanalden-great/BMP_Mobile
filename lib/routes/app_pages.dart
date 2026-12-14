@@ -1,3 +1,4 @@
+import 'package:bmp_mobile/views/purchases/purchase_management_view.dart';
 import 'package:bmp_mobile/views/sales/sales_management_view.dart';
 import 'package:get/get.dart';
 import '../views/auth/login_view.dart';
@@ -29,6 +30,11 @@ class AppPages {
     GetPage(
       name: Routes.SALES,
       page: () => const SalesManagementView(),
+    ),
+    // Di dalam AppPages.routes:
+    GetPage(
+      name: Routes.PURCHASES,
+      page: () => const PurchaseManagementView(),
     ),
   ];
 }
